@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: BSD-3-Clause OR LicenseRef-Rectangle-Commercial
 
+from dataclasses import asdict
 from importlib.resources import files
 
 import pandas as pd
@@ -69,7 +70,9 @@ def rectangle(
     Returns
     -------
     DataFrame : The estimated cell fractions.
-    RectangleSignatureResult : The result of the rectangle signature analysis.
+    RectangleSignatureResult : The result of the rectangle signature analysis, with the arguments used in its ``parameters``.
+
+    Both can be saved to one file with :func:`rectanglepy.write_result`.
     """
     assert isinstance(adata, AnnData), "adata must be an AnnData object"
     assert isinstance(bulks, DataFrame), "bulks must be a DataFrame"
@@ -107,6 +110,20 @@ def rectangle(
         unkn_gene_corr = None
 
     signatures.unkn_gene_corr = unkn_gene_corr
+    signatures.parameters = {
+        "cell_type_col": cell_type_col,
+        "layer": layer,
+        "raw": raw,
+        "correct_mrna_bias": correct_mrna_bias,
+        "correct_unknown_fraction": correct_unknown_fraction,
+        "correct_unknown_positive_residual": correct_unknown_positive_residual,
+        "optimize_cutoffs": optimize_cutoffs,
+        "p": p,
+        "lfc": lfc,
+        "n_cpus": n_cpus,
+        "gene_expression_threshold": gene_expression_threshold,
+        "advanced_parameters": asdict(advanced_parameters or RectangleAdvancedParameters()),
+    }
 
     return estimations, signatures
 

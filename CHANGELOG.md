@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning][].
 
 ## [Unreleased]
 
+### Added
+
+-   `write_result` and `read_result` save the results of `rectangle()` to an HDF5 file and load them back.
+-   `RectangleSignatureResult.parameters` records the arguments `rectangle()` was called with.
+
 ## [1.7.0] - 2026-10-12
 
 ### Added

@@ -28,6 +28,9 @@ class RectangleSignatureResult:
         A Dataframe that contains the correlation of the estimated unknown cell content with the gene expression in the bulk samples, and the correlation of the estimated unknown cell content with the bulk error.
     unkn_bulk_err
         The result of 'bulk - bulk_est' for the reconstructed bulk used to calculate the unknown cell type content.
+    parameters : dict or None
+        The arguments :func:`rectanglepy.rectangle` was called with, as a dictionary. Set by :func:`rectanglepy.rectangle`
+        and saved by :func:`rectanglepy.write_result`; None when the signatures were built otherwise.
     """
 
     def __init__(
@@ -44,6 +47,7 @@ class RectangleSignatureResult:
         cluster_assignments: list[int or str] = None,
         unkn_gene_corr: pd.DataFrame = None,
         unkn_bulk_err: pd.DataFrame = None,
+        parameters: dict = None,
     ):
         self.signature_genes = signature_genes
         self.bias_factors = bias_factors
@@ -57,6 +61,7 @@ class RectangleSignatureResult:
         self.assignments = cluster_assignments
         self.unkn_gene_corr = unkn_gene_corr
         self.unkn_bulk_err = unkn_bulk_err
+        self.parameters = parameters
 
     def __repr__(self) -> str:
         n_signature_genes = len(self.signature_genes) if self.signature_genes is not None else 0
